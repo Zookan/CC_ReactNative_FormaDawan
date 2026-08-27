@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { QuoteForm } from '../components/QuoteForm';
 import { fetchTrainingDetail } from '../services/api';
 import { TrainingDetail } from '../types/training';
 import { RootStackParamList } from '../navigation/types';
@@ -118,6 +119,12 @@ export function TrainingDetailScreen({ route }: Props) {
           Taux de satisfaction : {parseFloat(training.satisfactionRate).toFixed(1)} / 5
         </Text>
       )}
+
+      <QuoteForm
+        title={training.title}
+        slug={training.slug}
+        customPrice={training.customPrice}
+      />
     </ScrollView>
   );
 }
@@ -207,7 +214,7 @@ const styles = StyleSheet.create({
     color: '#059669',
     fontWeight: '600',
     marginTop: 4,
-    marginBottom: 24,
+    marginBottom: 12,
   },
   errorText: {
     fontSize: 16,
